@@ -2552,7 +2552,7 @@ function destroyChart(name){ if(charts[name]){ charts[name].destroy(); delete ch
 
 // Keep a year if any displayed dataset has an actual numeric observation.
 function compactHistoricalChart(labels,datasets){
-  const keep=labels.flatMap((label,i)=>datasets.some(d=>isNum(d.data[i]))?[i]:[]);
+  const keep=labels.flatMap((label,i)=>datasets.some(d=>isNum(d.data[i])&&d.data[i]!==0)?[i]:[]);
   return {labels:keep.map(i=>labels[i]),datasets:datasets.map(d=>({...d,data:keep.map(i=>isNum(d.data[i])?d.data[i]:null)}))};
 }
 function compactHistoricalChartData(data){return compactHistoricalChart(data.labels,data.datasets);}
@@ -2569,7 +2569,7 @@ function compressCategorySeries(labels, values){
   const outLabels=[], outValues=[];
   labels.forEach((label, i)=>{
     const v = values[i];
-    if(isNum(v) && v > 0){
+    if(isNum(v) && v !== 0){
       outLabels.push(label);
       outValues.push(v);
     }
@@ -2581,10 +2581,10 @@ function compressDualCategorySeries(labels, aValues, bValues){
   labels.forEach((label, i)=>{
     const va = aValues[i];
     const vb = bValues[i];
-    if((isNum(va) && va > 0) || (isNum(vb) && vb > 0)){
+    if((isNum(va) && va !== 0) || (isNum(vb) && vb !== 0)){
       outLabels.push(label);
-      a.push((isNum(va) && va > 0) ? va : null);
-      b.push((isNum(vb) && vb > 0) ? vb : null);
+      a.push(isNum(va) ? va : null);
+      b.push(isNum(vb) ? vb : null);
     }
   });
   return {labels: outLabels, a, b};
@@ -2962,7 +2962,7 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  const measure=state.overallRadarMeasure==='events'?'events':'reach';
  const coverage=TRACKER.events.some(e=>e.fy===fy&&(loc==='All'||e.area===loc)&&(quarter==='all'||e.quarter===quarter));
  const vals=data.map(d=>measure==='events'?(coverage?d.events:null):d.reach);
- const hasData=vals.some(v=>v!==null),period=(quarter==='all'?'':quarter+' · ')+'FY '+fy;
+ const hasData=vals.some(v=>isNum(v)&&v!==0),period=(quarter==='all'?'':quarter+' · ')+'FY '+fy;
  const recent=fy===TRACKER.meta.latestFY&&quarter==='all';
  const metricName=measure==='events'?'Activities conducted':'Beneficiary reach';
  document.getElementById('overallRadarMeasure').value=measure;
@@ -2971,7 +2971,7 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  document.getElementById('historicalSectorChartWrap').style.display=hasData?'block':'none';
  const empty=document.getElementById('historicalSectorEmpty');empty.style.display=hasData?'none':'block';empty.textContent='No data for this selection.';
  const values=document.getElementById('historicalSectorValues');
- values.innerHTML=data.map((d,i)=>'<div class="overview-radar-value"><span class="overview-radar-dot" style="background:'+d.color+'"></span><span class="overview-radar-name">'+d.key+'</span><strong>'+(vals[i]===null?'—':num(vals[i]))+'</strong></div>').join('');
+ values.innerHTML=data.map((d,i)=>isNum(vals[i])&&vals[i]!==0?'<div class="overview-radar-value"><span class="overview-radar-dot" style="background:'+d.color+'"></span><span class="overview-radar-name">'+d.key+'</span><strong>'+(vals[i]===null?'—':num(vals[i]))+'</strong></div>':'').join('');
  const missing=data.reduce((sum,d)=>sum+d.missing,0);
  document.getElementById('historicalSectorNote').textContent='';
  const canvas=document.getElementById('historicalSectorRadar');
@@ -2983,7 +2983,7 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  opts.indexAxis='y'; opts.scales={x:{beginAtZero:true,suggestedMax:Math.max(1,...vals.filter(isNum))*1.23,grid:{color:C.grid},ticks:{color:C.inkSoft,callback:v=>num(v),maxTicksLimit:5,font:{size:10}}},y:{grid:{display:false},ticks:{color:C.inkSoft,autoSkip:false,font:{size:10,weight:'600'}}}};
  opts.layout={padding:4};opts.plugins.legend.display=false;opts.interaction={mode:'nearest',intersect:false};
  opts.plugins.tooltip.callbacks={title:items=>items.length?data[items[0].dataIndex].key:'',label:ctx=>{const v=vals[ctx.dataIndex];return v===null?'No data':num(v)+' '+metricName.toLowerCase();},afterLabel:ctx=>{const d=data[ctx.dataIndex];return measure==='events'?d.sector:d.counted+' activities with counts'+(d.missing?' · '+d.missing+' missing':'');}};
- const shown=data.map((d,i)=>({...d,value:vals[i]})).filter(d=>isNum(d.value));
+ const shown=data.map((d,i)=>({...d,value:vals[i]})).filter(d=>isNum(d.value)&&d.value!==0);
  opts.plugins.tooltip.callbacks={title:items=>items.length?shown[items[0].dataIndex].key:'',label:ctx=>num(ctx.raw)+' '+metricName.toLowerCase()};
  charts.historicalSectorRadar=new Chart(canvas,{type:'bar',data:{labels:shown.map(d=>d.label),datasets:[{label:metricName,data:shown.map(d=>d.value),backgroundColor:shown.map(d=>d.color+'BB'),borderColor:shown.map(d=>d.color),borderWidth:1,borderRadius:5,maxBarThickness:30}]},options:opts});
 }
@@ -3005,7 +3005,7 @@ function renderStoryBubble(fy,loc,q){
  const areas=loc==='All'?['Narol','Naroda']:[loc];const base=TRACKER.events.filter(e=>e.fy===fy&&areas.includes(e.area)&&(q==='all'||e.quarter===q));
  const groups=STORY_SECTORS.map(p=>{const rows=base.filter(e=>e.program===p.name);return {...p,rows,...storyCounts(rows)}});
  storyTable(document.getElementById('sectorSummaryTable'),groups,areas);
- const plotted=groups.filter(g=>g.reach!==null),maxReach=Math.max(1,...plotted.map(g=>g.reach)),maxEvents=Math.max(1,...plotted.map(g=>g.events));
+ const plotted=groups.filter(g=>isNum(g.reach)&&g.reach!==0),maxReach=Math.max(1,...plotted.map(g=>g.reach)),maxEvents=Math.max(1,...plotted.map(g=>g.events));
  const canvas=document.getElementById('sectorBubble');document.getElementById('sectorBubbleWrap').hidden=!plotted.length;document.getElementById('sectorBubbleWrap').style.display=plotted.length?'block':'none';document.getElementById('sectorBubbleEmpty').hidden=!!plotted.length;destroyChart('storyBubble');
  const leader=plotted.slice().sort((a,b)=>b.reach-a.reach)[0],total=plotted.reduce((n,g)=>n+g.reach,0);
  document.getElementById('sectorBubbleInsight').textContent=leader&&total?leader.name+' accounts for '+Math.round(leader.reach/total*100)+'% of participations across these four sectors.':'';
@@ -3031,7 +3031,7 @@ function familyCoverageSeries(fy,loc){
 }
 function renderHistoricalInsights(){
  const loc=state.overallLocation,fy=state.overallFy==='all'?latestFY:state.overallFy,q=state.overallQuarter;
- const rows=familyCoverageSeries(fy,loc),known=rows.filter(r=>isNum(r.value)),first=known[0],last=known[known.length-1];
+ const rows=familyCoverageSeries(fy,loc),known=rows.filter(r=>isNum(r.value)&&r.value!==0),first=known[0],last=known[known.length-1];
  document.getElementById('historicalPillarsTitle').textContent='Family Coverage by Year';
  const wrap=document.getElementById('overviewPhaseWrap'),empty=document.getElementById('familyCoverageEmpty'),canvas=document.getElementById('overviewPhaseChart');
  wrap.style.display=known.length?'block':'none';empty.hidden=!!known.length;destroyChart('overviewPhase');
@@ -3166,8 +3166,8 @@ function renderHealth(){
     charts.schoolHealth=new Chart(document.getElementById('schoolHealthChart'),{
       type:'bar',
       data:{labels:schoolHealthCompressed.labels,datasets:[
-        {label:'Narol',data:schoolHealthCompressed.a,backgroundColor:'rgba(59,118,240,.78)',borderRadius:4,maxBarThickness:40},
-        {label:'Naroda',data:schoolHealthCompressed.b,backgroundColor:'rgba(242,104,37,.74)',borderRadius:4,maxBarThickness:40}
+        {label:'Narol',data:schoolHealthCompressed.a,backgroundColor:'rgba(59,118,240,.78)',borderRadius:4,maxBarThickness:schoolHealthCompressed.labels.length===1?120:52},
+        {label:'Naroda',data:schoolHealthCompressed.b,backgroundColor:'rgba(242,104,37,.74)',borderRadius:4,maxBarThickness:schoolHealthCompressed.labels.length===1?120:52}
       ]},
       options:baseOptions()
     });
