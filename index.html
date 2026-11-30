@@ -1280,14 +1280,14 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 #page-health #healthAuditDetails{margin:8px 0 0!important}
 #page-health #healthServiceCharts{grid-template-columns:repeat(2,minmax(0,1fr))}
 #page-health #healthServiceCharts[data-visible="1"]{grid-template-columns:minmax(0,1fr)}
-#page-health #healthServiceCharts #schoolHealthPanel{grid-column:1/-1}
-#page-health #healthServiceCharts #schoolHealthPanel .chart-box{height:300px!important;min-height:300px!important;max-height:300px!important;max-width:none!important;width:100%!important}
-#page-health #healthServiceCharts #schoolHealthPanel canvas{width:100%!important;height:100%!important}
+#page-health #schoolHealthPanel{display:block;width:100%;min-width:0;margin:8px 0!important}
+#page-health #schoolHealthPanel .chart-box{height:300px!important;min-height:300px!important;max-height:300px!important;max-width:none!important;width:100%!important}
+#page-health #schoolHealthPanel canvas{width:100%!important;height:100%!important}
 #page-health #healthCumulativeGrid .dk-label{min-height:0!important}
 #page-health #healthCumulativeGrid .detail-kpi{padding:10px!important;min-height:0!important}
 #page-health #healthActivityCharts[data-visible="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:1000px){#page-overview #sectorBubblePanel .story-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:759px){#page-health #healthServiceCharts,#page-health #healthActivityCharts[data-visible="2"]{grid-template-columns:minmax(0,1fr)!important}#page-health #healthServiceCharts #schoolHealthPanel .chart-box{height:270px!important;min-height:270px!important;max-height:270px!important}}
+@media(max-width:759px){#page-health #healthServiceCharts,#page-health #healthActivityCharts[data-visible="2"]{grid-template-columns:minmax(0,1fr)!important}#page-health #schoolHealthPanel .chart-box{height:270px!important;min-height:270px!important;max-height:270px!important}}
 @media(max-width:600px){#page-overview #sectorBubbleWrap:not([hidden]){height:300px!important;min-height:300px!important}}
 </style>
 </head>
@@ -2027,6 +2027,13 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 
     </div>
 <div class="panel health-block story-section" id="storyActivity-health"><h3>Activity Summary</h3><div class="story-scroll"><table class="story-table"></table></div></div>
+<div class="panel health-block" id="schoolHealthPanel">
+      <div class="section-title-block">
+        <div><h3>School Health Delivery — Narol &amp; Naroda</h3><p>General, eye and dental student checkups by center for the selected year.</p></div>
+      </div>
+      <div class="chart-box" style="height:305px"><canvas id="schoolHealthChart"></canvas></div>
+<div class="scope-note" id="schoolEyeCoverageNote"></div>
+    </div>
 <div class="health-chart-grid health-service-grid" id="healthServiceCharts"><div class="panel">
       <div class="section-title-block">
         <div><h3>Health reach trend</h3><p>Choose a service to compare locations across financial years.</p></div>
@@ -2057,13 +2064,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="chart-box" style="height:300px"><canvas id="healthCenterChart"></canvas></div>
       <div class="scope-note"><b>Scope:</b> This center chart comes from Bifurcated Data and should not be forced to equal the combined headline totals.</div>
     </div>
-<div class="panel" id="schoolHealthPanel">
-      <div class="section-title-block">
-        <div><h3>School health delivery</h3><p>General, eye and dental student checkups by center for the selected year.</p></div>
-      </div>
-      <div class="chart-box" style="height:305px"><canvas id="schoolHealthChart"></canvas></div>
-<div class="scope-note" id="schoolEyeCoverageNote"></div>
-    </div></div>
+</div>
 <div class="panel health-block" id="healthActivityDetails">      <div class="tracker-table-head"><div><b>Activity Details</b><span id="trackerCount-health"></span></div><span>Detailed activity data · staff names and internal notes hidden for privacy</span></div>
       <div class="tracker-table-wrap"><table class="tracker-table" id="trackerTable-health"></table></div>
       
