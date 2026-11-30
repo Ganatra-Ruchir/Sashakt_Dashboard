@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sashakt Sashakt Impact Dashboard</title>
+<title>Sashakt Impact Dashboard</title>
 <script>
 /*!
  * Chart.js v4.4.3
@@ -1251,6 +1251,23 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 @media(max-width:390px){#page-skilling #skillingCumulativeGrid{grid-template-columns:1fr!important}}
 </style>
 <style id="programme-audit-note-style">.programme-audit-note{font-size:11px;color:var(--ink-soft);margin:0 0 8px;padding:0 4px}.programme-audit-note summary{cursor:pointer}.programme-audit-note>div{padding:6px 0;line-height:1.45}</style>
+<style id="sashakt-nov30-finish">
+.dashboard-page .dashboard-source-details{font-size:11px;color:#526b80;border:1px solid #e0e8f1;border-radius:8px;padding:7px 10px;margin:8px 0 0;background:#f9fbfd}
+.dashboard-source-details summary{cursor:pointer;font-weight:600}
+.dashboard-source-details>div{margin-top:6px;line-height:1.5}
+.dashboard-page .page-lead{display:none!important}
+.dashboard-page .stat-sub:empty,.dashboard-page .dk-sub:empty{display:none!important}
+.dashboard-page .stat-card,.dashboard-page .detail-kpi{min-height:0!important;height:auto!important;overflow-wrap:anywhere}
+.dashboard-page .kpi-source-note{font-size:11px!important;line-height:1.35!important;display:block!important}
+.dashboard-page .stat-sub:has(.kpi-source-note){display:block!important}
+#page-overview .overview-radar-body{display:block!important;min-height:0!important}
+#page-overview .overview-radar-stage{display:block!important}
+#page-overview #historicalSectorChartWrap,#page-overview #historicalSectorRadar{height:310px!important;max-height:310px!important;width:100%!important}
+#page-overview .overview-radar-values{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;margin:5px 0 0}
+#page-overview .overview-radar-value{font-size:10px!important;padding:2px 0}
+#page-overview .story-bubble{height:320px}
+@media(max-width:600px){#page-overview #historicalSectorChartWrap,#page-overview #historicalSectorRadar{height:330px!important;max-height:330px!important}.dashboard-page .kpi-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-overview .overview-radar-values{grid-template-columns:1fr!important}#page-overview .story-bubble{height:300px}}
+</style>
 </head>
 <style>
 :root{
@@ -1901,7 +1918,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
   </div>
 
   <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 16px;margin-bottom:12px" id="overallFilters">
-    <label style="font-weight:700;font-size:12px">Financial year <select id="overallYear" class="local-select" aria-label="Overall financial year"><option value="all">2026–27</option></select></label>
+    <label style="font-weight:700;font-size:12px">Financial year <select id="overallYear" class="local-select" aria-label="Overall financial year"><option value="2026-27">FY 2026–27</option></select></label>
     <label id="overallQuarterWrap" style="font-weight:700;font-size:12px;display:none">Quarter <select id="overallQuarter" class="local-select"><option value="all">Full year</option><option value="Q2">Q2 Jul–Sep 2026</option></select></label><label style="font-weight:700;font-size:12px">Location <select id="overallLocation" class="local-select" aria-label="Overall location"><option value="All">Narol + Naroda</option><option value="Narol">Narol</option><option value="Naroda">Naroda</option></select></label>
   </div>
   <div class="kpi-grid-six" id="overviewKpis"></div>
@@ -1934,7 +1951,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 <div class="chart-box" style="height:290px"><canvas id="overallReachChart" role="img" aria-label="Programme delivery by location"></canvas></div>
 <div class="chart-note" id="overallBreakdownNote"></div>
 </div></div>
-<div class="page-source"><b>Overview source:</b> Gifting Life Drive · “Sashakt - Master Data” (Bifurcated Data, snapshot 18 Nov 2026; family milestones from combined summary). Family coverage: 12,000 for FY 2026–27. Figures may be annual or milestone measures, not distinct lifetime people. FY26–27 Q2 uses separate quarterly report intervention tables. Sector participation uses the classified Activity Tracker snapshot through Q2 FY 2026–27; participation counts may overlap.</div>
+<details class="dashboard-source-details"><summary>Data sources &amp; definitions</summary><div><b>Overview source:</b> Gifting Life Drive · “Sashakt - Master Data” (Bifurcated Data, FY26–27 rows cross-checked 30 Nov 2026; family milestones from combined summary). Family coverage: 12,000 for FY 2026–27. Figures may be annual or milestone measures, not distinct lifetime people. FY26–27 Q2 uses separate quarterly report intervention tables. Sector participation uses the classified Activity Tracker snapshot through Q2 FY 2026–27; participation counts may overlap.</div></details>
 </section>
 
 <!-- ===================== HEALTH ===================== -->
@@ -2028,7 +2045,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-table-wrap"><table class="tracker-table" id="trackerTable-health"></table></div>
       
 </div>
-<div class="page-source"><b>Health sources:</b> Master Summary, Bifurcated Data, Working Sheet and Activity Tracker are presented as separate source views where their definitions differ.  Health service KPIs and charts use Bifurcated Data; menstrual workshops use the combined summary. These tables use different definitions in places, so the dashboard keeps them visibly separate.</div>
+<details class="dashboard-source-details"><summary>Data sources &amp; definitions</summary><div><b>Health sources:</b> Master Summary, Bifurcated Data, Working Sheet and Activity Tracker are presented as separate source views where their definitions differ.  Health service KPIs and charts use Bifurcated Data; menstrual workshops use the combined summary. These tables use different definitions in places, so the dashboard keeps them visibly separate.</div></details>
 </section>
 
 <!-- ===================== SKILLING ===================== -->
@@ -2141,7 +2158,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-table-wrap"><table class="tracker-table" id="trackerTable-skilling"></table></div>
       </div></div>
 <details class="programme-audit-note"><summary>About these figures</summary><div>FY 2026–27 annual certification: master summary 1,837; different center skilling fields total 4,407 and are not treated as certified counts. Youth skilling: 211 in FY center data; summary 736 appears cumulative (525 prior + 211 current). Working Sheet detail rows: 3,663 certified and 1,562 employed; stated totals: 3,087 and 1,404. Batch income agrees. Q2 audit: 369 new admissions and 370 graduates; not added to annual totals with unknown cutoff.</div></details>
-<div class="page-source"><b>Skilling sources:</b> Master Summary, Bifurcated Data, Working Sheet batch/calendar views and Activity Tracker are kept definition-specific.  FY-level cards/trend use “Data for Narol and Naroda”. Batch outcomes use the “Working Sheet” batch log. The two sources are not treated as the same population.</div>
+<details class="dashboard-source-details"><summary>Data sources &amp; definitions</summary><div><b>Skilling sources:</b> Master Summary, Bifurcated Data, Working Sheet batch/calendar views and Activity Tracker are kept definition-specific.  FY-level cards/trend use “Data for Narol and Naroda”. Batch outcomes use the “Working Sheet” batch log. The two sources are not treated as the same population.</div></details>
 </section>
 
 <!-- ===================== EDUCATION ===================== -->
@@ -2225,7 +2242,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 <div class="presentation-layout presentation-full"><div class="panel programme-detail-panel"><div class="tracker-table-head"><div><b>Activity Details</b><span id="trackerCount-education"></span></div><span>Detailed activity data · staff names and internal notes hidden for privacy</span></div>
       <div class="tracker-table-wrap"><table class="tracker-table" id="trackerTable-education"></table></div>      </div></div>
 <details class="programme-audit-note"><summary>About these figures</summary><div>STEM and student reach are reported metrics, not deduplicated students. Q2 audit: 4,719 report engagements; underlying Narol July–August file supports 740 only and September remains unverified. Naroda tracker row 552 shows 24 May 2025 within FY 2026–27 Q1; retained pending date confirmation. Science fair projects are a separate measure from participant counts.</div></details>
-<div class="page-source"><b>Education sources:</b> Master Summary, Bifurcated school-service/training fields, Working Sheet and Activity Tracker are kept separate where populations differ.  “Data for Narol and Naroda”. School partner text is displayed as reported rather than converted into an inferred count for years where the workbook does not state a clean cumulative total.</div>
+<details class="dashboard-source-details"><summary>Data sources &amp; definitions</summary><div><b>Education sources:</b> Master Summary, Bifurcated school-service/training fields, Working Sheet and Activity Tracker are kept separate where populations differ.  “Data for Narol and Naroda”. School partner text is displayed as reported rather than converted into an inferred count for years where the workbook does not state a clean cumulative total.</div></details>
 </section>
 
 <!-- ===================== LIVELIHOOD ===================== -->
@@ -2317,7 +2334,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-table-wrap"><table class="tracker-table" id="trackerTable-livelihood"></table></div>
       </div></div>
 <details class="programme-audit-note"><summary>About these figures</summary><div>FY 2026–27 center financial-literacy data: 4,054; combined summary: 9,889 with a different or unresolved cutoff. Q2 audit supports 2,408 participations; not added to annual totals. DIVA annual program and center income sources differ in coverage; quarterly ledger and partner report gaps remain. No cross-branch amounts combined beyond their verified scope.</div></details>
-<div class="page-source"><b>Livelihood & field sources:</b> Master Summary, Bifurcated Data, NAROL/NARODA phase sheets, Working Sheet and Activity Tracker are represented without treating assignment IDs or interactions as unique beneficiaries.  DIVA programme totals use the combined master sheet; location incomes and financial literacy use Bifurcated Data. DIVA income first appears from FY 2024–25.</div>
+<details class="dashboard-source-details"><summary>Data sources &amp; definitions</summary><div><b>Livelihood & field sources:</b> Master Summary, Bifurcated Data, NAROL/NARODA phase sheets, Working Sheet and Activity Tracker are represented without treating assignment IDs or interactions as unique beneficiaries.  DIVA programme totals use the combined master sheet; location incomes and financial literacy use Bifurcated Data. DIVA income first appears from FY 2024–25.</div></details>
 </section>
 
 </main></div>
@@ -2453,7 +2470,7 @@ const charts = {};
 const BIFTOTAL=DATA.bifurcatedTotal;
 const BIF=DATA.bifurcatedFull;
 const state = {
-  page:'overview', fy:latestFY, overallFy:'all', overallQuarter:'all', overallLocation:'All',
+  page:'overview', fy:latestFY, overallFy:latestFY, overallQuarter:'all', overallLocation:'All',
   healthArea:'Narol', healthTrendMetric:'opdBeneficiaries', healthServiceMetric:'opd',
   batchArea:'All', batch:'All', skillingTrendMetric:'certified',
   educationTrendMetric:'stem',
@@ -2929,8 +2946,8 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  const recent=fy===TRACKER.meta.latestFY&&quarter==='all';
  const metricName=measure==='events'?'Activities conducted':'Beneficiary reach';
  document.getElementById('overallRadarMeasure').value=measure;
- document.getElementById('historicalSectorsTitle').textContent=displayLoc+' — Activity profile';
- document.getElementById('historicalSectorsSubtitle').textContent=period+(recent?' · through '+TRACKER.meta.latestQuarter:'');
+ document.getElementById('historicalSectorsTitle').textContent='Activity reach by programme';
+ document.getElementById('historicalSectorsSubtitle').textContent=displayLoc+' · '+period+(recent?' · through '+TRACKER.meta.latestQuarter:'');
  document.getElementById('historicalSectorChartWrap').style.display=hasData?'block':'none';
  const empty=document.getElementById('historicalSectorEmpty');empty.style.display=hasData?'none':'block';empty.textContent='No data for this selection.';
  const values=document.getElementById('historicalSectorValues');
@@ -2943,10 +2960,10 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  if(!hasData)return;
  const opts=baseOptions();
  delete opts.indexAxis;
- opts.scales={r:{beginAtZero:true,min:0,angleLines:{color:'#D7E4F5'},grid:{color:'#D7E4F5',circular:true},ticks:{color:C.inkSoft,backdropColor:'transparent',maxTicksLimit:5,precision:0,callback:v=>num(v),font:{size:12,family:'Inter, Arial, sans-serif'}},pointLabels:{color:C.inkSoft,font:{size:12,family:'Inter, Arial, sans-serif',weight:'600'},padding:8}}};
+ opts.indexAxis='y'; opts.scales={x:{beginAtZero:true,suggestedMax:Math.max(1,...vals.filter(isNum))*1.23,grid:{color:C.grid},ticks:{color:C.inkSoft,callback:v=>num(v),maxTicksLimit:5,font:{size:10}}},y:{grid:{display:false},ticks:{color:C.inkSoft,autoSkip:false,font:{size:10,weight:'600'}}}};
  opts.layout={padding:4};opts.plugins.legend.display=false;opts.interaction={mode:'nearest',intersect:false};
  opts.plugins.tooltip.callbacks={title:items=>items.length?data[items[0].dataIndex].key:'',label:ctx=>{const v=vals[ctx.dataIndex];return v===null?'No data':num(v)+' '+metricName.toLowerCase();},afterLabel:ctx=>{const d=data[ctx.dataIndex];return measure==='events'?d.sector:d.counted+' activities with counts'+(d.missing?' · '+d.missing+' missing':'');}};
- charts.historicalSectorRadar=new Chart(canvas,{type:'radar',data:{labels:data.map(d=>d.label),datasets:[{label:metricName,data:vals,borderColor:C.teal,backgroundColor:'rgba(14,165,126,.16)',pointBackgroundColor:data.map(d=>d.color),pointBorderColor:'#fff',pointBorderWidth:1.5,pointRadius:4,pointHoverRadius:6,borderWidth:2.5,spanGaps:false,fill:vals.every(v=>v!==null)}]},options:opts});
+ charts.historicalSectorRadar=new Chart(canvas,{type:'bar',data:{labels:data.map(d=>d.label),datasets:[{label:metricName,data:vals,backgroundColor:data.map(d=>d.color+'BB'),borderColor:data.map(d=>d.color),borderWidth:1,borderRadius:5,maxBarThickness:22}]},options:opts});
 }
 
 
@@ -3036,7 +3053,7 @@ function renderOverview(){
  metric('Skilling · centre report',get('Skilling'),splitNote('Skilling'),'blue','Skilling'),
  metric('OPD beneficiary visits',get('OpdBeneficiaries'),splitNote('OpdBeneficiaries')+sourceComparisonNote('OpdBeneficiaries',fy,loc),'cyan','OpdBeneficiaries'),
  metric('Financial literacy reach',get('FL'),splitNote('FL'),'orange','FL'),
- metric('School general checkups',fifth,splitNote('SchoolGeneral')+sourceComparisonNote('SchoolGeneral',fy,loc),'purple','SchoolGeneral'),
+ metric(latest?'School general checkups · tracker':'School general checkups',fifth,splitNote('SchoolGeneral')+sourceComparisonNote('SchoolGeneral',fy,loc),'purple','SchoolGeneral'),
  metric('DIVA participants · Narol/Naroda',last,splitNote('DivaBeneficiaries'),'blue','DivaBeneficiaries')
  ].join('');
  renderOverviewCharts();
@@ -3083,7 +3100,7 @@ function healthAverageAnnualChange(suffix){
 }
 function healthServiceKpi(label,suffix){
   const total=splitSum(BIFTOTAL,'narol'+suffix,'naroda'+suffix);
-  const growth=healthAverageAnnualChange(suffix);
+  const growth=suffix==='SchoolEyeGlasses'?{value:null,periods:0}:healthAverageAnnualChange(suffix);
   if(growth.value===null)return detailKpi(label,num(total));
   const detail=`<span class="health-growth ${growth.value>0?'up':''}">${signed(growth.value,num)} / year</span> · Avg change`;
   const tip=growth.periods?`Average change across ${growth.periods} comparable completed-year transition(s)`:'Insufficient comparable completed-year data';
@@ -3096,7 +3113,7 @@ function renderHealth(){
     statCard('OPDs conducted',valueOrStatus(r.opdNo),storyNote(storySplit(s?.narolOpdNo,s?.narodaOpdNo))+sourceComparisonNote('OpdNo',state.fy),'teal',coreKpiAverage('opdNo')),
     statCard('OPD beneficiary visits',valueOrStatus(r.opdBeneficiaries),storyNote(isNum(r.opdBeneficiaries)&&isNum(r.opdNo)&&r.opdNo>0?'Avg '+num(r.opdBeneficiaries/r.opdNo)+' visits per OPD':'')+sourceComparisonNote('OpdBeneficiaries',state.fy),'blue',coreKpiAverage('opdBeneficiaries')),
     statCard('Community health participation',valueOrStatus(r.communityHealth),storyNote(storySplit(splitSum(s,'narolBody','narolEye','narolDental'),splitSum(s,'narodaBody','narodaEye','narodaDental'))),'cyan',coreKpiAverage('communityHealth')),
-    statCard(state.fy===HEALTH_AUDIT.fy?'School checkup participations':'School health participation',valueOrStatus(r.schoolHealth),storyNote(storySplit(splitSum(s,'narolSchoolGeneral','narolSchoolEye','narolSchoolDental'),splitSum(s,'narodaSchoolGeneral','narodaSchoolEye','narodaSchoolDental')))+sourceComparisonNote('SchoolGeneral',state.fy),'purple',coreKpiAverage('schoolHealth')),
+    statCard(state.fy===HEALTH_AUDIT.fy?'School checkup participations · tracker':'School health participation',valueOrStatus(r.schoolHealth),storyNote(storySplit(splitSum(s,'narolSchoolGeneral','narolSchoolEye','narolSchoolDental'),splitSum(s,'narodaSchoolGeneral','narodaSchoolEye','narodaSchoolDental')))+sourceComparisonNote('SchoolGeneral',state.fy),'purple',coreKpiAverage('schoolHealth')),
     statCard('Menstrual & puberty reach',state.fy===HEALTH_AUDIT.fy&&HEALTH_AUDIT.unresolved.menstrualMissing?num(r.menstrual)+'+':valueOrStatus(r.menstrual),storyNote(state.fy===HEALTH_AUDIT.fy?num(auditedHealthMetric('Narol','Menstrual / Puberty').sum)+' Narol · '+num(auditedHealthMetric('Naroda','Menstrual / Puberty').sum)+' Naroda · '+HEALTH_AUDIT.unresolved.menstrualMissing+' activity count missing':'Reported session reach'),'orange')
   ].join('');
 
@@ -3452,12 +3469,12 @@ function renderLivelihood(){
   const salonIncomeLabel=divaActive(state.fy)?moneyOrStatus(r.salonIncome,'No data'):'Program not launched';
   const studioIncomeLabel=divaActive(state.fy)?moneyOrStatus(r.studioIncome,'No data'):'Program not launched';
   document.getElementById('livelihoodKpis').innerHTML=[
-    statCard('Financial literacy (center reach)',valueOrStatus(r.financialLiteracy),storyNote(storySplit(s?.narolFL,s?.narodaFL)),'blue',coreKpiAverage('financialLiteracy')),
-    statCard('Awareness camps',valueOrStatus(r.awareness),storyNote(storyPrior('awareness')),'teal',coreKpiAverage('awareness')),
-    statCard('DIVA Salon beneficiaries',divaActive(state.fy)?valueOrStatus(r.salonBeneficiaries):'—',storyNote(divaActive(state.fy)?storyPrior('salonBeneficiaries'):''),'purple',coreKpiAverage('salonBeneficiaries')),
-    statCard('DIVA Studio beneficiaries',divaActive(state.fy)?valueOrStatus(r.studioBeneficiaries):'—',storyNote(divaActive(state.fy)?storyPrior('studioBeneficiaries'):''),'cyan',coreKpiAverage('studioBeneficiaries')),
-    statCard('DIVA Salon income',salonIncomeLabel,storyNote(divaActive(state.fy)?storyPrior('salonIncome',money):''),'orange',coreKpiAverage('salonIncome',state.fy,money)),
-    statCard('DIVA Studio income',studioIncomeLabel,storyNote(divaActive(state.fy)?storyPrior('studioIncome',money):''),'blue',coreKpiAverage('studioIncome',state.fy,money))
+    statCard('Financial literacy (center reach)',valueOrStatus(r.financialLiteracy),storyNote(storySplit(s?.narolFL,s?.narodaFL)),'blue'),
+    statCard('Awareness camps',valueOrStatus(r.awareness),storyNote(storyPrior('awareness')),'teal'),
+    statCard('DIVA Salon beneficiaries',divaActive(state.fy)?valueOrStatus(r.salonBeneficiaries):'—',storyNote(divaActive(state.fy)?storyPrior('salonBeneficiaries'):''),'purple'),
+    statCard('DIVA Studio beneficiaries',divaActive(state.fy)?valueOrStatus(r.studioBeneficiaries):'—',storyNote(divaActive(state.fy)?storyPrior('studioBeneficiaries'):''),'cyan'),
+    statCard('DIVA Salon income',salonIncomeLabel,storyNote(divaActive(state.fy)?storyPrior('salonIncome',money):''),'orange'),
+    statCard('DIVA Studio income',studioIncomeLabel,storyNote(divaActive(state.fy)?storyPrior('studioIncome',money):''),'blue')
   ].join('');
   const inactive=document.getElementById('communityStatusStrip');
   if(inactive){
@@ -3581,7 +3598,7 @@ function setupEvents(){
   if(trackerProgram) trackerProgram.addEventListener('change',e=>{state.tracker.livelihood.program=e.target.value;state.tracker.livelihood.page=1;renderTrackerSection('livelihood');});
 
   document.getElementById('resetDashboard').addEventListener('click',()=>{
-    state.overallFy='all';state.overallQuarter='all';state.overallLocation='All';state.overallTrendMetric='OpdBeneficiaries';state.overallBreakdownGroup='Skilling & livelihood';state.overallQ2Metric='opd';state.overallQ2Group='Skilling milestones';state.overallRadarMeasure='reach';
+    state.overallFy=latestFY;state.overallQuarter='all';state.overallLocation='All';state.overallTrendMetric='OpdBeneficiaries';state.overallBreakdownGroup='Skilling & livelihood';state.overallQ2Metric='opd';state.overallQ2Group='Skilling milestones';state.overallRadarMeasure='reach';
     state.fy=latestFY; state.healthArea='Narol';state.healthTrendMetric='opdBeneficiaries';state.healthServiceMetric='opd';
     state.batchArea='All';state.batch='All';state.skillingTrendMetric='certified';
     state.educationTrendMetric='stem';state.livelihoodTrendMetric='awareness';state.divaLocation='All';
@@ -3611,7 +3628,7 @@ function setupEvents(){
   document.getElementById('overallBreakdownGroup').addEventListener('change',e=>{state[state.overallQuarter==='Q2'?'overallQ2Group':'overallBreakdownGroup']=e.target.value;renderOverviewCharts();});
   document.getElementById('overallRadarMeasure').addEventListener('change',e=>{state.overallRadarMeasure=e.target.value;renderHistoricalInsights();});
   const overallYear=document.getElementById('overallYear');
-  if(overallYear){overallYear.innerHTML='<option value="all">2026–27</option>'+YEARS.map(y=>'<option value="'+y+'">FY '+y+'</option>').join('');
+  if(overallYear){overallYear.innerHTML=YEARS.slice().reverse().map(y=>'<option value="'+y+'">'+fyLabel(y)+'</option>').join('');
   overallYear.addEventListener('change',e=>{state.overallFy=e.target.value;state.overallQuarter='all';renderOverview();});}
   const overallLocation=document.getElementById('overallLocation');
   if(overallLocation)overallLocation.addEventListener('change',e=>{state.overallLocation=e.target.value;renderOverview();});
