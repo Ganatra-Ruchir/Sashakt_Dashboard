@@ -1991,7 +1991,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     <div>
       <div class="page-kicker">HEALTH &amp; MEDICAL</div>
       <div class="page-title">Community healthcare reach &amp; service delivery</div>
-      <div class="page-lead">Overall health indicators come from the combined master summary. Center-level analysis uses the workbook’s Bifurcated Data as a separate operational split.</div>
+      
     </div>
     <div class="page-period">
       <span class="period-chip" id="healthFyChip"></span>
@@ -2040,7 +2040,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
         <div><h3>School Health Delivery — Narol &amp; Naroda</h3><p>General, eye and dental student checkups by center for the selected year.</p></div>
       </div>
       <div class="chart-box" style="height:305px"><canvas id="schoolHealthChart"></canvas></div>
-<div class="scope-note" id="schoolEyeCoverageNote"></div>
+<div id="schoolEyeCoverageNote" hidden></div>
     </div>
 <div class="health-chart-grid health-service-grid" id="healthServiceCharts"><div class="panel">
       <div class="section-title-block">
@@ -2060,7 +2060,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 
     <div class="panel">
       <div class="section-title-block">
-        <div><h3>Center service breakdown</h3><p>Operational split for one center in the selected year.</p></div>
+        <div><h3>Center service breakdown</h3></div>
         <div class="section-tools">
           <span class="tool-label">Center</span>
           <div class="local-pills" id="healthAreaPills">
@@ -2070,7 +2070,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
         </div>
       </div>
       <div class="chart-box" style="height:300px"><canvas id="healthCenterChart"></canvas></div>
-      <div class="scope-note"><b>Scope:</b> This center chart comes from Bifurcated Data and should not be forced to equal the combined headline totals.</div>
+      
     </div>
 </div>
 <div class="panel health-block" id="healthActivityDetails">      <div class="tracker-table-head"><div><b>Activity Details</b><span id="trackerCount-health"></span></div><span></span></div>
@@ -2087,7 +2087,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     <div>
       <div class="page-kicker">SKILLING &amp; EMPLOYMENT</div>
       <div class="page-title">From certification to employment &amp; earning</div>
-      <div class="page-lead">The annual program view and the operational batch log are intentionally separated. The batch section is cumulative and is not controlled by the financial-year selector.</div>
+      
     </div>
     <div class="page-period">
       <span class="period-chip" id="skillingFyChip"></span>
@@ -2122,14 +2122,14 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       </div>
       <div class="batch-kpis" id="batchKpis"></div>
       <div class="programme-batch-charts presentation-activity-grid"><div class="tracker-inner-card"><div class="tracker-mini-title">Certification &amp; employment by batch</div><div class="chart-box" style="height:285px"><canvas id="batchOutcomeChart"></canvas></div></div><div class="tracker-inner-card"><div class="tracker-mini-title">Employment rate by batch</div><div class="chart-box" style="height:320px"><canvas id="batchRateChart"></canvas></div></div></div>
-      <div class="scope-note"><b>Filter scope:</b> Area and Batch control only this operational batch section. The FY cards above remain the annual program summary.</div>
+      
     </div></div>
 <div class="presentation-layout presentation-chart-grid"><div class="panel">
       <div class="section-title-block">
         <div><h3>Skilling by Center</h3><p>Every skilling field available for Narol and Naroda in the selected year.</p></div>
       </div>
       <div class="chart-box" style="height:325px"><canvas id="skillingBifChart"></canvas></div>
-      <div class="scope-note">Skilling, SET winners, SET+BT+DDEO+GST, and earning beneficiaries are separate source columns and are not added together as one unique-beneficiary total.</div>
+      
     </div>
 <div class="panel">
       <div class="section-title-block"><div><h3>Skilling Income by Center</h3><p>Income tracking begins from FY 2023–24.</p></div></div>
@@ -2163,7 +2163,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-empty-state" id="trackerEmpty-skilling" hidden>No activities in this financial year.</div>
       <div class="story-section" id="storyActivity-skilling"><h3>Activity Summary</h3><div class="story-scroll"><table class="story-table"></table></div></div>
       
-      <div class="scope-note"><b>Interpretation:</b> Activity reach are summed activity reach, not deduplicated beneficiaries. Program grouping is derived from Event Name / Specifications; the raw event name stays visible below.</div>
+      
     </div>
   </div>
 <div class="presentation-layout presentation-full presentation-single-chart"><div class="panel">
@@ -2180,7 +2180,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="chart-box" style="height:310px"><canvas id="skillingTrendChart"></canvas></div>
     </div></div>
 <div class="presentation-layout presentation-full"><div class="panel presentation-summary-panel">
-      <div class="section-title-block"><div><h3>Batch highlights</h3><p>Descriptive operational highlights from individual batch rows.</p></div></div>
+      <div class="section-title-block"><div><h3>Batch highlights</h3></div></div>
       <div class="program-grid" id="batchHighlights"></div>
       
     </div></div>
@@ -2197,7 +2197,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     <div>
       <div class="page-kicker">EDUCATION &amp; SCHOOL DEVELOPMENT</div>
       <div class="page-title">School reach, STEM learning &amp; child development</div>
-      <div class="page-lead">This page keeps the education story together: students reached, STEM exposure, science activities, Bal Sashakt and school-development milestones.</div>
+      
     </div>
     <div class="page-period">
       <span class="period-chip" id="educationFyChip"></span>
@@ -2210,7 +2210,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
         <div><h3>Education &amp; school-development milestones</h3><p>Relevant milestones extracted from the program journey.</p></div>
       </div>
       <div class="timeline-compact" id="educationTimeline"></div>
-      <div class="scope-note"><b>Why no Narol/Naroda filter here?</b> The workbook does not provide a clean center split using the same education definitions as the headline summary, so this page does not invent one.</div>
+      
     </div></div>
 <div class="presentation-layout presentation-full"><div class="panel presentation-summary-panel">
       <div class="section-title-block"><div><h3>Training Hours Summary</h3><p>Selected year and cumulative delivery.</p></div></div>
@@ -2244,7 +2244,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-empty-state" id="trackerEmpty-education" hidden>No activities in this financial year.</div>
       <div class="story-section" id="storyActivity-education"><h3>Activity Summary</h3><div class="story-scroll"><table class="story-table"></table></div></div>
       
-      <div class="scope-note"><b>Interpretation:</b> Activity reach are summed activity reach, not deduplicated beneficiaries. Program grouping is derived from Event Name / Specifications; the raw event name stays visible below.</div>
+      
     </div>
   </div>
 <div class="presentation-layout presentation-chart-grid"><div class="panel">
@@ -2266,7 +2266,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     </div>
 </div>
 <div class="presentation-layout presentation-full presentation-single-chart"><div class="panel">
-      <div class="section-title-block"><div><h3>School Training Hours by Center</h3><p>Narol and Naroda training-hour columns from Bifurcated Data.</p></div></div>
+      <div class="section-title-block"><div><h3>School Training Hours by Center</h3></div></div>
       <div class="chart-box" style="height:285px"><canvas id="schoolTrainingHoursChart"></canvas></div>
     </div></div>
 <div class="presentation-layout presentation-full"><div class="panel programme-detail-panel"><div class="tracker-table-head"><div><b>Activity Details</b><span id="trackerCount-education"></span></div><span></span></div>
@@ -2281,7 +2281,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     <div>
       <div class="page-kicker">LIVELIHOOD &amp; COMMUNITY</div>
       <div class="page-title">Women’s enterprise, financial capability &amp; community engagement</div>
-      <div class="page-lead">DIVA Salon/Studio, financial literacy and awareness are kept together here. Location filters follow the structure actually available in the Excel.</div>
+      
     </div>
     <div class="page-period">
       <span class="period-chip" id="livelihoodFyChip"></span>
@@ -2291,7 +2291,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
 <div class="kpi-grid-six" id="livelihoodKpis"></div>
 <div class="presentation-layout presentation-full"><div class="panel presentation-feature-panel">
       <div class="section-title-block">
-        <div><h3>DIVA Income by Location</h3><p>Location-level operational data from Bifurcated Data.</p></div>
+        <div><h3>DIVA Income by Location</h3></div>
         <div class="section-tools">
           <span class="tool-label">Location</span>
           <select class="local-select" id="divaLocationFilter">
@@ -2305,7 +2305,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       </div>
       <div class="location-grid" id="divaLocationCards"></div>
       <div class="chart-box" style="height:225px;margin-top:10px"><canvas id="divaLocationChart"></canvas></div>
-      <div class="scope-note"><b>Important:</b> Narol and Naroda are reported as Salon + Studio combined. Memnagar is Salon-only and Vastral is Studio-only. The workbook does not split Narol/Naroda Salon vs Studio separately, so this dashboard does not fake that filter.</div>
+      
     </div></div>
 <div class="row" style="grid-template-columns:1fr;gap:14px;">
     <div class="panel tracker-deep-panel">
@@ -2335,7 +2335,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="tracker-empty-state" id="trackerEmpty-livelihood" hidden>No activities in this financial year.</div>
       <div class="story-section" id="storyActivity-livelihood"><h3>Activity Summary</h3><div class="story-scroll"><table class="story-table"></table></div></div>
       
-      <div class="scope-note"><b>Interpretation:</b> Activity reach are summed activity reach, not deduplicated beneficiaries. Program grouping is derived from Event Name / Specifications; the raw event name stays visible below.</div>
+      
     </div>
   </div>
 <div class="presentation-layout presentation-chart-grid"><div class="panel">
@@ -2356,7 +2356,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
       <div class="chart-note" id="livelihoodTrendNote"></div>
     </div>
 <div class="panel">
-      <div class="section-title-block"><div><h3>Financial Literacy by Center</h3><p>Bifurcated Data · Narol vs Naroda across financial years.</p></div></div>
+      <div class="section-title-block"><div><h3>Financial Literacy by Center</h3></div></div>
       <div class="chart-box" style="height:300px"><canvas id="flCenterTrendChart"></canvas></div>
     </div></div>
 <div class="community-status-strip" id="communityStatusStrip"></div>
@@ -2924,14 +2924,14 @@ function renderOverviewCharts(){
  panels[0].querySelector('h3').textContent=q2?'Q2 indicator by location':'Programme trend by location';
  panels[0].querySelector('p').textContent=q2?'Compare one reconciled quarterly indicator.':'Compare one indicator across FYs, ending at the selected year.';
  document.getElementById('overallFamiliesBadge').textContent=q2?'Q2':'';
- document.getElementById('overviewFamilyNote').textContent=(q2?'Jul–Sep 2026 · Q2 audit; no quarterly time series.':'FY '+fy+' · Bifurcated Data. * FY 2026–27 in progress; gaps = no data; zero = 0.')+(metric==='Skilling'?' Skilling count, not certifications.':'');
+ document.getElementById('overviewFamilyNote').textContent='';
  destroyChart('overviewFamily');
  charts.overviewFamily=new Chart(document.getElementById('overviewFamilyChart'),{type:q2?'bar':'line',data:compactHistoricalChartData({labels:q2?[labels[metric]]:history.map(r=>'FY '+r.fy+(r.fy===latestFY?' *':'')),datasets:areas.map(a=>({label:a,data:q2?[Q2_REPORT[a]?.[metric]??null]:history.map(r=>overallValue(r,a,metric)),borderColor:colors[a],backgroundColor:colors[a],borderWidth:q2?0:2.5,borderRadius:5,pointRadius:4,tension:0,spanGaps:false}))}),options:options(false,metric)});
  const keys=groups[group],missing=[];
  const datasets=areas.map(a=>({label:a,data:keys.map(k=>{const v=q2?Q2_REPORT[a]?.[k]??null:overallValue(row,a,k);if(v===null)missing.push(a+': '+labels[k]);return v;}),backgroundColor:colors[a],borderRadius:5,maxBarThickness:27}));
  panels[1].querySelector('h3').textContent=q2?'Q2 programme breakdown':'Programme delivery by location';
  panels[1].querySelector('p').textContent=q2?'Quarterly activities, not annual figures.':'Compare programme indicators for FY '+fy+'.';
- document.getElementById('overallBreakdownNote').textContent=(q2?'Q2 Jul–Sep 2026 · Reconciled audit.':'FY '+fy+' · Bifurcated Data.')+' Separate measures, not unique beneficiaries.'+(missing.length?' No data: '+missing.join('; ')+'.':'');
+ document.getElementById('overallBreakdownNote').textContent='';
  destroyChart('overallReach');
  charts.overallReach=new Chart(document.getElementById('overallReachChart'),{type:'bar',data:{labels:keys.map(k=>labels[k]),datasets},options:options(true,group==='Diva earnings (INR)'?'DivaIncome':'count')});
 }
@@ -2973,7 +2973,7 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  const values=document.getElementById('historicalSectorValues');
  values.innerHTML=data.map((d,i)=>'<div class="overview-radar-value"><span class="overview-radar-dot" style="background:'+d.color+'"></span><span class="overview-radar-name">'+d.key+'</span><strong>'+(vals[i]===null?'—':num(vals[i]))+'</strong></div>').join('');
  const missing=data.reduce((sum,d)=>sum+d.missing,0);
- document.getElementById('historicalSectorNote').textContent=(measure==='events'?'Activity sessions, not beneficiaries.':'Beneficiary reach; repeat participants possible.')+' Outreach and phase launches excluded.'+(recent?' Through '+TRACKER.meta.latestQuarter+'.':'')+(measure==='reach'&&missing?' '+missing+' activities lack counts.':'')+(vals.some(v=>v===null)?' — = no data.':'');
+ document.getElementById('historicalSectorNote').textContent='';
  const canvas=document.getElementById('historicalSectorRadar');
  canvas.setAttribute('aria-label',displayLoc+' '+period+' '+metricName+': '+data.map((d,i)=>d.key+' '+(vals[i]===null?'no data':num(vals[i]))).join('; '));
  destroyChart('historicalSectorRadar');
@@ -3054,7 +3054,7 @@ function renderOverview(){
  const get=key=>overallSum(rec,key,combined?['Narol','Naroda']:[loc]);
  const metric=(title,v,foot,tone,avgKey=null)=>statCard(title,isNum(v)?num(v):'—',foot,tone,avgKey?overviewKpiAverage(avgKey,fy,loc):'');
  const foot='';
- const splitFoot='Bifurcated Data · FY '+fy+'';
+ const splitFoot='';
  const splitNote=k=>storyNote(storySplit(overallValue(rec,'Narol',k),overallValue(rec,'Naroda',k),loc));
  document.getElementById('overallQuarterWrap').style.display=state.overallFy==='2026-27'?'inline-flex':'none';
  if(state.overallFy!=='2026-27')state.overallQuarter='all';
@@ -3187,7 +3187,7 @@ function renderHealth(){
 
   const nSchools=DATA.schoolEyeCoverage.Narol.join(', ');
   const ndSchools=DATA.schoolEyeCoverage.Naroda.join(', ');
-  document.getElementById('schoolEyeCoverageNote').innerHTML=`<b>Eye-checkup school coverage context:</b> Narol source lists ${nSchools}. Naroda source lists ${ndSchools}. The school-list columns repeat the FY 2025–26 eye-checkup totals and are used as context, not added again.`;
+  document.getElementById('schoolEyeCoverageNote').innerHTML='';
   renderTrackerSection('health');
 }
 
