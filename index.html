@@ -2829,7 +2829,7 @@ function renderTrackerSection(key){
   }
 
   const display=rows.slice().sort((a,b)=>{
-    const ma=key==='health'?Number(a.month||0):(Number(a.month||0)+8)%12,mb=key==='health'?Number(b.month||0):(Number(b.month||0)+8)%12;
+    const ma=(Number(a.month||0)+8)%12,mb=(Number(b.month||0)+8)%12;
     return mb-ma || b.sourceRow-a.sourceRow || a.area.localeCompare(b.area);
   });
 
@@ -2933,7 +2933,7 @@ function renderOverviewCharts(){
  panels[1].querySelector('p').textContent=q2?'Quarterly activities, not annual figures.':'Compare programme indicators for FY '+fy+'.';
  document.getElementById('overallBreakdownNote').textContent='';
  destroyChart('overallReach');
- charts.overallReach=new Chart(document.getElementById('overallReachChart'),{type:'bar',data:{labels:keys.map(k=>labels[k]),datasets},options:options(true,group==='Diva earnings (INR)'?'DivaIncome':'count')});
+ charts.overallReach=new Chart(document.getElementById('overallReachChart'),{type:'bar',data:compactHistoricalChartData({labels:keys.map(k=>labels[k]),datasets}),options:options(true,group==='Diva earnings (INR)'?'DivaIncome':'count')});
 }
 
 
@@ -2983,7 +2983,9 @@ function renderHistoricalSectorRadar(fy,loc,quarter){
  opts.indexAxis='y'; opts.scales={x:{beginAtZero:true,suggestedMax:Math.max(1,...vals.filter(isNum))*1.23,grid:{color:C.grid},ticks:{color:C.inkSoft,callback:v=>num(v),maxTicksLimit:5,font:{size:10}}},y:{grid:{display:false},ticks:{color:C.inkSoft,autoSkip:false,font:{size:10,weight:'600'}}}};
  opts.layout={padding:4};opts.plugins.legend.display=false;opts.interaction={mode:'nearest',intersect:false};
  opts.plugins.tooltip.callbacks={title:items=>items.length?data[items[0].dataIndex].key:'',label:ctx=>{const v=vals[ctx.dataIndex];return v===null?'No data':num(v)+' '+metricName.toLowerCase();},afterLabel:ctx=>{const d=data[ctx.dataIndex];return measure==='events'?d.sector:d.counted+' activities with counts'+(d.missing?' · '+d.missing+' missing':'');}};
- charts.historicalSectorRadar=new Chart(canvas,{type:'bar',data:{labels:data.map(d=>d.label),datasets:[{label:metricName,data:vals,backgroundColor:data.map(d=>d.color+'BB'),borderColor:data.map(d=>d.color),borderWidth:1,borderRadius:5,maxBarThickness:22}]},options:opts});
+ const shown=data.map((d,i)=>({...d,value:vals[i]})).filter(d=>isNum(d.value));
+ opts.plugins.tooltip.callbacks={title:items=>items.length?shown[items[0].dataIndex].key:'',label:ctx=>num(ctx.raw)+' '+metricName.toLowerCase()};
+ charts.historicalSectorRadar=new Chart(canvas,{type:'bar',data:{labels:shown.map(d=>d.label),datasets:[{label:metricName,data:shown.map(d=>d.value),backgroundColor:shown.map(d=>d.color+'BB'),borderColor:shown.map(d=>d.color),borderWidth:1,borderRadius:5,maxBarThickness:30}]},options:opts});
 }
 
 
@@ -3666,6 +3668,20 @@ const q=document.getElementById('overallQuarter');if(q)q.addEventListener('chang
   if(section.parentElement!==main) main.appendChild(section);
  });
 })();
+function setupChartFit(){
+ document.querySelectorAll('.dashboard-page .chart-box, .dashboard-page #sectorBubbleWrap').forEach(wrap=>{
+   const canvas=wrap.querySelector(':scope > canvas');if(!canvas)return;
+   wrap.classList.add('fit-chart-box');
+   if(wrap.parentElement)wrap.parentElement.classList.add('fit-chart-card');
+   if(wrap.id==='overviewPhaseWrap')wrap.classList.add('fit-family-chart');
+   if(wrap.id==='historicalSectorChartWrap')wrap.classList.add('fit-sector-chart');
+   if(wrap.id==='sectorBubbleWrap')wrap.classList.add('fit-bubble-chart');
+   if(['schoolHealthChart','schoolTrainingHoursChart','skillingTrendChart','educationTrendChart','divaLocationChart'].includes(canvas.id))wrap.classList.add('fit-wide-chart');
+   for(const [prop,value] of Object.entries({'height':'var(--fit-chart-height)','min-height':'var(--fit-chart-height)','max-height':'none','flex':'1 0 var(--fit-chart-height)','margin-top':'0','margin-bottom':'0'}))wrap.style.setProperty(prop,value,'important');
+   for(const [prop,value] of Object.entries({'width':'100%','height':'100%','max-height':'none','position':'absolute','inset':'0'}))canvas.style.setProperty(prop,value,'important');
+ });
+}
+setupChartFit();
 renderFySelector();
 setupQA();
 setupEvents();
@@ -3681,5 +3697,31 @@ showPage(['overview','health','skilling','education','livelihood'].includes(init
 #sectorBubbleWrap canvas{display:block!important;max-width:100%!important}
 @media(max-width:1100px){#sectorBubblePanel .story-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#sectorBubbleWrap:not([hidden]){height:300px!important}}
+</style>
+<style id="final-chart-space-fit-nov30">
+.dashboard-page{--fit-chart-height:330px;font-family:Inter,Arial,sans-serif}
+.dashboard-page .fit-chart-card{display:flex;flex-direction:column;min-height:0!important;min-width:0;gap:6px;justify-content:flex-start!important}
+.dashboard-page .fit-chart-box{position:relative!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;padding:0!important}
+.dashboard-page .fit-chart-box>canvas{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-height:none!important;max-width:100%!important}
+.dashboard-page .fit-wide-chart,.dashboard-page .fit-family-chart{--fit-chart-height:350px}
+.dashboard-page .fit-sector-chart,.dashboard-page .fit-bubble-chart{--fit-chart-height:330px}
+#page-overview #narodaHistoricalSnapshot>.panel,#page-overview .overall-chart-grid>.panel{height:auto!important;align-self:stretch!important;justify-content:flex-start!important;gap:6px!important}
+#page-overview #narodaHistoricalSnapshot .overview-radar-body{display:flex!important;flex:1 0 auto!important;flex-direction:column;justify-content:flex-start!important;align-items:stretch!important;min-height:0!important;gap:6px!important}
+#page-overview #narodaHistoricalSnapshot .overview-radar-stage{display:flex!important;flex:1 0 auto!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important}
+#page-overview #overviewPhaseSummary{margin:0!important;padding:0!important;flex:0 0 auto!important}
+#page-overview #sectorBubblePanel .story-layout{align-items:stretch!important}
+#page-overview #sectorBubblePanel .story-layout>.story-scroll{align-self:center;min-width:0}
+.dashboard-page .fit-chart-card>.section-title-block,.dashboard-page .fit-chart-card>.tracker-mini-title{flex:0 0 auto!important;min-height:0!important;margin:0!important;padding:0!important}
+.dashboard-page .fit-chart-card>.section-tools{flex:0 0 auto!important;min-height:0!important;margin:0!important}
+.dashboard-page .fit-chart-card>.chart-note:empty,.dashboard-page .fit-chart-card>.scope-note:empty{display:none!important}
+.dashboard-page :is(.stat-card,.detail-kpi,.batch-kpi,.tracker-summary-card,.program-card,.location-card){min-height:0!important;height:auto!important;justify-content:flex-start!important;gap:4px!important;overflow-wrap:anywhere}
+:is(#page-overview,#page-health,#page-skilling,#page-education,#page-livelihood) :is(#overviewKpis,#healthKpis,#skillingYearKpis,#educationKpis,#livelihoodKpis) :is(.stat-label,.stat-value){min-height:0!important;margin:0!important;line-height:1.2!important}
+:is(#page-health,#page-skilling) :is(#healthCumulativeGrid,#skillingCumulativeGrid) .dk-label{min-height:0!important}
+.dashboard-page :is(.stat-sub,.dk-sub,.b-sub,.tracker-summary-card small):empty{display:none!important;margin:0!important;padding:0!important}
+.dashboard-page :is(.tracker-table-wrap,.story-scroll):not(.table-preview-expanded){height:auto!important;min-height:0!important;max-height:none!important}
+.dashboard-page .row{margin-top:0!important;margin-bottom:8px!important}
+.dashboard-page .fit-chart-card[hidden],.dashboard-page .fit-chart-box[hidden],.dashboard-page [hidden]{display:none!important}
+@media(max-width:900px){.dashboard-page{--fit-chart-height:300px}.dashboard-page .fit-wide-chart,.dashboard-page .fit-family-chart{--fit-chart-height:320px}.dashboard-page .fit-sector-chart,.dashboard-page .fit-bubble-chart{--fit-chart-height:300px}}
+@media(max-width:600px){.dashboard-page{--fit-chart-height:265px}.dashboard-page .fit-wide-chart,.dashboard-page .fit-family-chart,.dashboard-page .fit-sector-chart,.dashboard-page .fit-bubble-chart{--fit-chart-height:285px}}
 </style>
 </body></html>
