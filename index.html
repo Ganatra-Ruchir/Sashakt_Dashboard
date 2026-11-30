@@ -1922,6 +1922,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
     <label id="overallQuarterWrap" style="font-weight:700;font-size:12px;display:none">Quarter <select id="overallQuarter" class="local-select"><option value="all">Full year</option><option value="Q2">Q2 Jul–Sep 2026</option></select></label><label style="font-weight:700;font-size:12px">Location <select id="overallLocation" class="local-select" aria-label="Overall location"><option value="All">Narol + Naroda</option><option value="Narol">Narol</option><option value="Naroda">Naroda</option></select></label>
   </div>
   <div class="kpi-grid-six" id="overviewKpis"></div>
+<div class="panel story-panel" id="sectorBubblePanel"><div class="section-title-block"><div><h3>Sector Reach &amp; Activity</h3></div></div><div class="story-guide">Activities vs. participation by sector</div><div class="story-layout"><div><div class="story-bubble" id="sectorBubbleWrap"><canvas id="sectorBubble" role="img" aria-label="Four programme sectors"></canvas></div><div id="sectorBubbleEmpty" class="story-empty" hidden>No participation counts for this selection.</div></div><div class="story-scroll"><table class="story-table" id="sectorSummaryTable"></table></div></div><div id="sectorBubbleInsight" class="story-guide" aria-live="polite"></div><details><summary>About these numbers</summary>Participation counts may include repeat attendance. Outreach and cross-programme activities are not included. A dash means no participation count. Current FY activity tracker coverage ends in Q2.</details></div>
 <div class="row naroda-historical-charts" id="narodaHistoricalSnapshot">
  <div class="panel">
   <div class="section-title-block"><div><h3 id="historicalPillarsTitle">Family Coverage by Year</h3></div></div>
@@ -1937,7 +1938,7 @@ body:has(:is(#page-overview,#page-health,#page-skilling,#page-education,#page-li
   <div class="chart-note" id="historicalSectorNote">Counts are activity-based reach and may include repeat participants.</div>
  </div>
 </div>
-<div class="panel story-panel"><div class="section-title-block"><div><h3>Programme Reach &amp; Activity</h3></div></div><div class="story-guide">X = activities · Y and bubble size = participations</div><div class="story-layout"><div><div class="story-bubble" id="sectorBubbleWrap"><canvas id="sectorBubble" role="img" aria-label="Four programme sectors"></canvas></div><div id="sectorBubbleEmpty" class="story-empty" hidden>No participation counts for this selection.</div></div><div class="story-scroll"><table class="story-table" id="sectorSummaryTable"></table></div></div><div id="sectorBubbleInsight" class="story-guide" aria-live="polite"></div><details><summary>About these numbers</summary>Participation counts may include repeat attendance. Outreach and cross-programme activities are not included. A dash means no participation count. Current FY activity tracker coverage ends in Q2.</details></div>
+
 <div class="overall-chart-grid">
 <div class="panel">
 <div class="section-title-block"><div><h3>Programme trend by location</h3><p>Compare one indicator across financial years.</p></div><span class="period-chip" id="overallFamiliesBadge">Bifurcated Data</span></div>
@@ -2984,15 +2985,15 @@ function renderStoryBubble(fy,loc,q){
  const groups=STORY_SECTORS.map(p=>{const rows=base.filter(e=>e.program===p.name);return {...p,rows,...storyCounts(rows)}});
  storyTable(document.getElementById('sectorSummaryTable'),groups,areas);
  const plotted=groups.filter(g=>g.reach!==null),maxReach=Math.max(1,...plotted.map(g=>g.reach)),maxEvents=Math.max(1,...plotted.map(g=>g.events));
- const canvas=document.getElementById('sectorBubble');document.getElementById('sectorBubbleWrap').hidden=!plotted.length;document.getElementById('sectorBubbleEmpty').hidden=!!plotted.length;destroyChart('storyBubble');
+ const canvas=document.getElementById('sectorBubble');document.getElementById('sectorBubbleWrap').hidden=!plotted.length;document.getElementById('sectorBubbleWrap').style.display=plotted.length?'block':'none';document.getElementById('sectorBubbleEmpty').hidden=!!plotted.length;destroyChart('storyBubble');
  const leader=plotted.slice().sort((a,b)=>b.reach-a.reach)[0],total=plotted.reduce((n,g)=>n+g.reach,0);
  document.getElementById('sectorBubbleInsight').textContent=leader&&total?leader.name+' accounts for '+Math.round(leader.reach/total*100)+'% of participations across these four sectors.':'';
  if(!plotted.length)return;
- const opt=baseOptions();delete opt.indexAxis;const axis=(title,max)=>({min:0,suggestedMax:max*1.25,title:{display:true,text:title,color:C.inkSoft,font:{size:12,weight:'600'}},ticks:{callback:v=>num(v),color:C.inkSoft,font:{size:11}},grid:{color:C.grid}});
+ const opt=baseOptions();delete opt.indexAxis;const axis=(title,max)=>({type:'linear',min:0,suggestedMax:max*1.25,title:{display:true,text:title,color:C.inkSoft,font:{size:12,weight:'600'}},ticks:{callback:v=>num(v),color:C.inkSoft,font:{size:11}},grid:{color:C.grid}});
  opt.scales={x:axis('Activities',maxEvents),y:axis('Participations',maxReach)};opt.interaction={mode:'nearest',intersect:true};
- opt.plugins.legend={position:'bottom',labels:{color:C.inkSoft,boxWidth:10,font:{size:11}}};opt.plugins.tooltip.callbacks={label:c=>[c.dataset.label,'Activities: '+num(c.raw.x),'Participations: '+num(c.raw.y)],afterLabel:c=>c.raw.missing?c.raw.missing+' activities without participation counts':''};
+ opt.plugins.legend={position:'bottom',labels:{color:C.inkSoft,boxWidth:10,font:{size:11}}};opt.layout={padding:{top:12,right:20,left:6,bottom:4}};opt.plugins.tooltip.callbacks={label:c=>[c.dataset.label,'Activities: '+num(c.raw.x),'Participations: '+num(c.raw.y)],afterLabel:c=>c.raw.missing?c.raw.missing+' activities without participation counts':''};
  canvas.setAttribute('aria-label',groups.map(g=>g.name+': '+g.events+' activities, '+(g.reach===null?'no participation counts':num(g.reach)+' participations')).join('; '));
- charts.storyBubble=new Chart(canvas,{type:'bubble',data:{datasets:plotted.map(g=>({label:g.name.toUpperCase(),data:[{x:g.events,y:g.reach,r:g.reach===0?4:Math.max(5,34*Math.sqrt(g.reach/maxReach)),missing:g.missing}],backgroundColor:g.color+'55',borderColor:g.color,borderWidth:2,hoverRadius:3}))},options:opt});
+ charts.storyBubble=new Chart(canvas,{type:'bubble',data:{datasets:plotted.map(g=>({label:g.name,data:[{x:g.events,y:g.reach,r:g.reach===0?4:Math.max(7,28*Math.sqrt(g.reach/maxReach)),missing:g.missing}],backgroundColor:g.color+'66',borderColor:g.color,borderWidth:2,hoverRadius:3}))},options:opt,plugins:[{id:'sectorBubbleLabels',afterDatasetsDraw(chart){const ctx=chart.ctx;ctx.save();ctx.font='600 10px Inter, Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle=C.ink;chart.data.datasets.forEach((ds,i)=>{const p=chart.getDatasetMeta(i).data[0];if(p&&!chart.getDatasetMeta(i).hidden)ctx.fillText(num(ds.data[0].y),p.x,p.y-Math.max(6,ds.data[0].r)-3);});ctx.restore();}}]});
 }
 function renderStoryActivityTable(key,rows){
  const table=document.getElementById('trackerTable-'+key);if(!table)return;
@@ -3655,4 +3656,13 @@ const initial=(location.hash||'#overview').slice(1);
 showPage(['overview','health','skilling','education','livelihood'].includes(initial)?initial:'overview',false);
 </script>
 
+<style id="sector-bubble-priority">
+#page-overview #sectorBubblePanel{display:block!important;min-width:0;margin:0 0 12px!important}
+#sectorBubblePanel .story-layout{align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#sectorBubbleWrap:not([hidden]){display:block!important;position:relative;width:100%;min-width:0;height:340px!important}
+#sectorBubbleWrap[hidden],#sectorBubbleEmpty[hidden]{display:none!important}
+#sectorBubbleWrap canvas{display:block!important;max-width:100%!important}
+@media(max-width:1100px){#sectorBubblePanel .story-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#sectorBubbleWrap:not([hidden]){height:300px!important}}
+</style>
 </body></html>
