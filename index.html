@@ -2521,7 +2521,7 @@ const splitSum=(r,...ks)=>{const a=ks.map(k=>r?.[k]);return a.every(Number.isFin
 const rowFor=fy=>{const orig=DATA.combined.find(r=>r.fy===fy);if(!orig)return orig;const b=BIF.find(r=>r.fy===fy),o={...orig};for(const [k,p] of Object.entries({opdNo:'OpdNo',opdBeneficiaries:'OpdBeneficiaries',financialLiteracy:'FL',topicalSkilling:'Topical'}))o[k]=splitSum(b,'narol'+p,'naroda'+p);o.communityHealth=splitSum(b,'narolBody','narodaBody','narolEye','narodaEye','narolDental','narodaDental');o.schoolHealth=splitSum(b,'narolSchoolGeneral','narodaSchoolGeneral','narolSchoolEye','narodaSchoolEye','narolSchoolDental','narodaSchoolDental');o.youthSkilling=b?.youthTotal??null;return o;};
 const splitFor = fy => BIF.find(r=>r.fy===fy);
 const bifFullFor = fy => BIF.find(r=>r.fy===fy);
-const fyLabel = fy => 'FY '+String(fy).replace('-', '–');
+const fyLabel = fy => /^20\d{2}[-–]\d{2}$/.test(String(fy))?'FY '+String(fy).replace('-', '–'):'—';
 const fyShort = fy => String(fy).split('-').map((x,i)=>i?x.slice(-2):x.slice(-2)).join('–');
 
 function num(v){
@@ -2668,7 +2668,7 @@ function completedFyAverage(read,fy,format=num){
  const reported=observations.slice(first).filter(x=>isNum(x.v));
  if(reported.length<2)return '';
  const mean=reported.reduce((n,x)=>n+x.v,0)/reported.length;
- return '<span class="kpi-average" title="Mean of recorded completed financial years; excludes the current partial financial year">FY avg: '+format(mean)+' / year · '+reported.length+' FYs</span>';
+ return '<span class="kpi-average" title="Average of completed financial years">FY avg: '+format(mean)+' / year · '+reported.length+' FYs</span>';
 }
 function coreKpiAverage(key,fy=state.fy,format=num){return completedFyAverage(y=>rowFor(y)?.[key],fy,format);}
 function splitKpiAverage(keys,fy=state.fy,format=num){
@@ -2702,7 +2702,7 @@ function moneyOrStatus(v, status='Not tracked'){
 
 function renderFySelector(){
   const sel=document.getElementById('globalFy');
-  sel.innerHTML=YEARS.slice().reverse().map(f=>`<option value="${f}">${f===latestFY?'2026–27':fyLabel(f)}</option>`).join('');
+  sel.innerHTML=YEARS.slice().reverse().map(f=>`<option value="${f}">${fyLabel(f)}</option>`).join('');
   sel.value=state.fy;
 }
 function syncFyChips(){
@@ -2995,7 +2995,7 @@ function storySplit(a,b,loc='All'){if(!isNum(a)||!isNum(b))return '';if(loc==='A
 function storyPrior(key,format=num){const i=YEARS.indexOf(state.fy);if(i<1)return '';const p=rowFor(YEARS[i-1])?.[key],v=current()?.[key];if(!isNum(p)||!isNum(v))return '';if(latestInProgress()||p===0)return 'Previous full FY: '+format(p);const d=(v-p)/p*100;return Math.abs(d)<.05?'Unchanged vs previous FY':Math.abs(d).toFixed(1)+'% '+(d>0?'higher':'lower')+' than previous FY';}
 const STORY_SECTORS=[{name:'Health & Medical',color:'#0EA57E'},{name:'Skilling & Employment',color:'#3B76F0'},{name:'Education & School Development',color:'#8657F0'},{name:'Livelihood & Community',color:'#D9820A'}];
 function storyCounts(rows){const valid=rows.filter(e=>isNum(e.beneficiaries)&&e.beneficiaries>=0);return {events:rows.length,reach:valid.length?valid.reduce((n,e)=>n+e.beneficiaries,0):null,missing:rows.length-valid.length};}
-function storyCell(m){return m.reach===null?'—':m.missing?'<span title="'+m.missing+' activities have no participation count">'+num(m.reach)+'</span>':num(m.reach);}
+function storyCell(m){return m.reach===null?'—':m.missing?'<span title="Known participations; total may be higher">'+num(m.reach)+'</span>':num(m.reach);}
 function storyTable(table,groups,areas){
  const head='<thead><tr><th scope="col">Programme / Activity</th>'+areas.map(a=>'<th scope="col">'+a+'</th>').join('')+(areas.length>1?'<th scope="col">Combined</th>':'')+'<th scope="col">Activities</th></tr></thead>';
  const row=(d,total=false)=>{const t=storyCounts(d.rows);return '<tr'+(total?' class="story-total"':'')+'><td>'+(d.color?'<span class="story-dot" style="background:'+d.color+'"></span>':'')+storyEscape(d.name)+'</td>'+areas.map(a=>'<td>'+storyCell(storyCounts(d.rows.filter(e=>e.area===a)))+'</td>').join('')+(areas.length>1?'<td>'+storyCell(t)+'</td>':'')+'<td>'+num(t.events)+'</td></tr>';};
@@ -3135,7 +3135,7 @@ function renderHealth(){
     statCard('OPD visits',valueOrStatus(r.opdBeneficiaries),storyNote(storySplit(s?.narolOpdBeneficiaries,s?.narodaOpdBeneficiaries))+storyNote(isNum(r.opdBeneficiaries)&&isNum(r.opdNo)&&r.opdNo>0?'Avg '+num(r.opdBeneficiaries/r.opdNo)+' visits / OPD':''),'blue',coreKpiAverage('opdBeneficiaries')),
     statCard('Community health participation',valueOrStatus(r.communityHealth),storyNote(storySplit(splitSum(s,'narolBody','narolEye','narolDental'),splitSum(s,'narodaBody','narodaEye','narodaDental'))),'cyan',coreKpiAverage('communityHealth')),
     statCard(state.fy===HEALTH_AUDIT.fy?'School checkup participations':'School health participation',valueOrStatus(r.schoolHealth),storyNote(storySplit(splitSum(s,'narolSchoolGeneral','narolSchoolEye','narolSchoolDental'),splitSum(s,'narodaSchoolGeneral','narodaSchoolEye','narodaSchoolDental'))),'purple',coreKpiAverage('schoolHealth')),
-    statCard('Menstrual & puberty reach',state.fy===HEALTH_AUDIT.fy&&HEALTH_AUDIT.unresolved.menstrualMissing?num(r.menstrual)+'+':valueOrStatus(r.menstrual),storyNote(state.fy===HEALTH_AUDIT.fy?num(auditedHealthMetric('Narol','Menstrual / Puberty').sum)+' Narol · '+num(auditedHealthMetric('Naroda','Menstrual / Puberty').sum)+' Naroda · '+HEALTH_AUDIT.unresolved.menstrualMissing+' activity count missing':''),'orange')
+    statCard('Menstrual & puberty reach',state.fy===HEALTH_AUDIT.fy&&HEALTH_AUDIT.unresolved.menstrualMissing?num(r.menstrual)+'+':valueOrStatus(r.menstrual),storyNote(state.fy===HEALTH_AUDIT.fy?num(auditedHealthMetric('Narol','Menstrual / Puberty').sum)+' Narol · '+num(auditedHealthMetric('Naroda','Menstrual / Puberty').sum)+' Naroda':''),'orange')
   ].join('');
 
 
